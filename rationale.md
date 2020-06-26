@@ -1,0 +1,23 @@
+# CEL Rationale
+
+## General Philosophy
+
+### Be Safe for Evaluation
+
+CEL is meant for safe evaluation of code from untrusted sources, with a minimum of mechanism. Think of a desktop calculator, not a virtual machine.
+
+### Be Safe for Writing
+
+Wherever possible, CEL attempts to emulate the syntax and semantics of widespread programming languages.
+
+Within the constraint of familiarity, the feature set of the language is reduced to the bare minimum.
+
+## Numeric types and operations
+
+CEL follows Protocol Buffers for the numeric types it supports. Since CEL is concerned with the processing of data rather than its storage or transmission, we support only the widest numeric types of a given class of data, i.e. any 32-bit data will be widened to 64-bits. Since 
+
+### Integral types
+
+CEL supports both signed and unsigned 64-bit integers. Signed integers use two's-complement semantics, following from the protocol buffers representation.
+
+Range overflow is treated as an error. Exceeding a range is more likely to be the result of a programming mistake than a wise use of the language.
