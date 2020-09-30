@@ -12,6 +12,20 @@ Wherever possible, CEL attempts to emulate the syntax and semantics of widesprea
 
 Within the constraint of familiarity, the feature set of the language is reduced to the bare minimum.
 
+### Allow Multiple Evaluation Strategies
+
+CEL has a simple but abstract definition that allows multiple evaluation strategies. In particular:
+
+*   Lazy evaluation to execute only those terms actually required to obtain a result.
+*   Full evaluation which executes all alternatives.
+*   Partial evaluation which executes when only a subset of inputs are available.
+
+The result should be the same (modulo choice of error if several could be raised) in all strategies.
+
+### Monotonic Partial Evaluation
+
+The partial evaluation strategy is particularly important. We'd like the behavior to be monotonic:  as more inputs become known, the result should be more defined, and once a result value is known, it must not change as more inputs are available.  The language must not, for instance, allow a test of whether an input is unknown, as this would allow the result to change value.
+
 ## Numeric types and operations
 
 CEL follows Protocol Buffers for the numeric types it supports. Since CEL is concerned with the processing of data rather than its storage or transmission, we support only the widest numeric types of a given class of data, i.e. any 32-bit data will be widened to 64-bits. Since 
