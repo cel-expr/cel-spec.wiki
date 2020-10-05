@@ -8,7 +8,7 @@ CEL is meant for safe evaluation of code from untrusted sources, with a minimum 
 
 ### Be Safe for Writing
 
-Wherever possible, CEL attempts to emulate the syntax and semantics of widespread programming languages.
+Wherever possible, CEL attempts to emulate the syntax and semantics of widespread programming languages.  In particular, we will follow Google's [ZetaSQL](https://github.com/google/zetasql) language whenever possible.
 
 Within the constraint of familiarity, the feature set of the language is reduced to the bare minimum.
 
@@ -35,3 +35,8 @@ CEL follows Protocol Buffers for the numeric types it supports. Since CEL is con
 CEL supports both signed and unsigned 64-bit integers. Signed integers use two's-complement semantics, following from the protocol buffers representation.
 
 Range overflow is treated as an error. Exceeding a range is more likely to be the result of a programming mistake than a wise use of the language.
+
+### Numeric conversions
+
+Numeric conversions follow the behavior of ZetaSQL. Perhaps surprisingly, floating point to integer conversions work by the [round half away](https://en.wikipedia.org/wiki/Rounding#Round_half_away_from_zero) strategy.
+
