@@ -1,5 +1,3 @@
-# Proposal 175
-
 This is a fix for [Issue 175](github.com/google/cel-spec/issues/175).
 
 The current `Duration.get*()` functions are inconsistent with each other and with the `Timestamp.get*()` functions.  The `Timestamp.get*()` functions extract the named part of the date-time, e.g. `timestamp('2009-02-13T23:31:30Z').getMinutes()` returns `31`. The `Duration.get*()` functions _mostly_ convert the duration into the named units, e.g. `duration('3730s').getMinutes()` returns `62`. The exception is the `Duration.getMilliseconds()` function which:
