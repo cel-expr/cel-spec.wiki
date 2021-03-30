@@ -11,13 +11,15 @@ The golang `time.ParseDuration` method supports an easy to read duration string
 as input:
 
 ```
-0
-1h2m3..4s
-+2.999999999us
--24h
+Examples:
+    0
+    1h2m3..4s
+    +2.999999999us
+    -24h
 ```
 
 ```
+Grammer:
    duration: sign? (0 | (digit ('.' digit)? unit)+)
    sign: ('+' | '-')
    digit: 0..9+
