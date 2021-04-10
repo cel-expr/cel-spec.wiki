@@ -33,3 +33,15 @@ Go and C++ support `inf` as an input, but as the input is not a valid
 `google.protobuf.Duration` value, infinite duration values should not be accepted
 in CEL. Likewise, the valid duration range will be limited to the duration values
 which can be supported by the [`google.protobuf.Duration`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#:~:text=Range%20is%20approximately%20%2B%2D10%2C000%20years)
+
+Feedback from jimlarson:
+
+- "Grammar"
+- Second example doesn't match grammar - should it be `1h2m3.4s`?
+- Not the usual numeric syntax: allows `007s`, consider `(0|[1-9][0-9]*)(.[0-9]+)?` for numbers.
+- Allows oddities, need to specify the semantics:
+    - Arbitrary order: `15m4h3s`
+    - Repeats: `3s13s7s`
+    - Fractional things which aren't usually fractions: `0.8h`
+    - Fractional parts of one unit can overlap with other units: `2.0047h4.009s12.4853ms43.9247us`.
+    - Consider requiring order of descending scale, no repeats, ditch fraction except perhaps `3672.432s` with no other components.
