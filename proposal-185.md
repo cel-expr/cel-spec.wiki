@@ -13,16 +13,17 @@ as input:
 ```
 Examples:
     0
-    1h2m3..4s
+    1h2m3.4s
     +2.999999999us
     -24h
 ```
 
 ```
-Grammer:
-   duration: sign? (0 | (digit ('.' digit)? unit)+)
+Grammar:
+   duration: sign? (0 | (leading_digit digit* ('.' digit+)? unit)+)
    sign: ('+' | '-')
-   digit: 0..9+
+   leading_digit: 1..9
+   digit: 0 | leading_digit
    unit: ('ns' | 'us' | 'ms' | 's' | 'm' | 'h')
 ```
 
@@ -30,18 +31,11 @@ This functionality is also available in the abseil.io C++ libraries as
 `time::ParseDuration`. 
 
 Go and C++ support `inf` as an input, but as the input is not a valid
-`google.protobuf.Duration` value, infinite duration values should not be accepted
-in CEL. Likewise, the valid duration range will be limited to the duration values
-which can be supported by the [`google.protobuf.Duration`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#:~:text=Range%20is%20approximately%20%2B%2D10%2C000%20years)
+`google.protobuf.Duration` value, infinite duration values should not be
+accepted in CEL. Likewise, the valid duration range will be limited to the
+duration values which can be supported by the 
+[`google.protobuf.Duration`](https://developers.google.com/protocol-buffers/docs/reference/google.protobuf#:~:text=Range%20is%20approximately%20%2B%2D10%2C000%20years)
 
-Feedback from jimlarson:
-
-- "Grammar"
-- Second example doesn't match grammar - should it be `1h2m3.4s`?
-- Not the usual numeric syntax: allows `007s`, consider `(0|[1-9][0-9]*)(.[0-9]+)?` for numbers.
-- Allows oddities, need to specify the semantics:
-    - Arbitrary order: `15m4h3s`
-    - Repeats: `3s13s7s`
-    - Fractional things which aren't usually fractions: `0.8h`
-    - Fractional parts of one unit can overlap with other units: `2.0047h4.009s12.4853ms43.9247us`.
-    - Consider requiring order of descending scale, no repeats, ditch fraction except perhaps `3672.432s` with no other components.
+Duration units are neither required to appear in order, e.g. `2m1h` is valid,
+nor required to be non-overlapping / non-repeating. The spec is flexible in
+these regards as they are better left as best practices.
