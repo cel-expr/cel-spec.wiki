@@ -31,8 +31,6 @@ Introduce support for numeric comparisons as though on a continuous number line 
   </tr>
 </table>
 
-
-
 ## Overview
 
 In CEL, equality (`_==_`) is declared as a parameterized function where the types from both sides must agree, e.g. `T == T → bool` for all types T. CEL forbids type-coercion as this is a common source of bugs where expressions such as `json.value == 1` might be trivially false or prone to type-coercion failures at runtime. Similarly mismatched expectations may also occur for numeric comparisons (&lt;, &lt;=, >=, >).
@@ -828,12 +826,9 @@ Check
   </tr>
 </table>
 
+### Alternative(s) Considered
 
-
-## **Alternative(s) Considered**
-
-
-### _Numeric Coercion_
+#### Numeric Coercion
 
 Zeta SQL may [coerce literals](https://g3doc.corp.google.com/storage/googlesql/g3doc/conversion_rules.md#literal-coercion) during static analysis time if it assists with overload resolution. Comparisons and equality checks between uint64 and int64 values are special-cased to ensure values are compared as if on a continuous number line. Signed and unsigned integers are promoted to doubles at analysis time if they are used in a comparison with a double value. 
 
@@ -841,21 +836,19 @@ Coercion improves type-agreement automatically. It is unlikely that someone will
 
 **Note:** Zeta SQL supports other literal coercions which are out of scope for this discussion, though notably coercion from STRING value to Duration or Timestamp would improve ease of use and static validation: request.time < "2021-01-01T12:34:56Z", request.time + "1h".
 
-### _Heterogeneous Equality_
+#### Heterogeneous Equality
 
 Logically AND type equality with value equality at runtime: type(a) == type(b) && a == b. This is the simplest definition of equality and most consistently lines up with Leibnitz rule equality. However, maps and protobuf.Any values break this rule already as they require special equality treatment to meet user expectations. Considering special treatment for numeric values then is not so much of a stretch. 
 
 At a future juncture we may consider heterogeneous equality, but the equality test will be significantly more complex than the simple rule stated above:
 
-	`is_numeric(a) && is_numeric(b) ? numeric_equals(a, b)  
+	is_numeric(a) && is_numeric(b) ? numeric_equals(a, b)  
         : is_proto(a) && is_proto(b) ? proto_equals(a, b) 
-        : type(a) == type(b) && a == b`
+        : type(a) == type(b) && a == b
 
 At present, the changes for numeric and null equality are compatible with the more complex heterogeneous equality rule stated above. 
 
-
 **Note**: Given the nature of the changes under consideration, if the more complex form of heterogeneous equality were accepted, it would be reasonable to introduce this sooner rather than later in the runtimes. The only consideration is that proto_equals has not yet been consistently defined for CEL or Zeta SQL yet.
-
 
 #### Remove Wrapper Type Support
 
@@ -863,19 +856,15 @@ There is a fair amount of complexity dedicated to the handling of protobuf wrapp
 
 However, for the following reasons removing wrapper type support is not under consideration at this time:
 
-
-
 *   Does not remove the need for comparing JSON-values to null.
-*   Breaking change for stored type-checked expressions and would require an MSA to fix in customer expressions. 
+*   Breaking change for stored type-checked expressions and would require coordination to fix end-user expressions. 
 *   Complicates the user experience slightly:  
 
-	`wrapper == "value" v. has(wrapper.value) && wrapper.value == &lt;scalar>`
+	wrapper == "value" v. has(wrapper.value) && wrapper.value == &lt;scalar&gt;
 
 Removing special handling for wrapper types may be a good idea, but its removal is orthogonal to fixing the JSON user experience.
 
-
-# **Production Safety**
-
+## Production Safety
 
 <table>
   <tr>
