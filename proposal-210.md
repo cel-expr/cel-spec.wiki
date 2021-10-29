@@ -4,6 +4,8 @@
 
 Introduce support for numeric comparisons as though on a continuous number line like Zeta SQL, and improve the type-inferences when working with JSON data.
 
+Fix for #210 and #211
+
 <table>
   <tr>
    <td style="background-color: #f3f3f3">Author(s)
