@@ -4,7 +4,7 @@
 
 Introduce support for numeric comparisons as though on a continuous number line like Zeta SQL, and improve the type-inferences when working with JSON data.
 
-Fix for cel-spec#210 and cel-spec#211
+Fix for [#210](https://github.com/google/cel-spec/issues/210) and [#211](https://github.com/google/cel-spec/issues/211)
 
 <table>
   <tr>
