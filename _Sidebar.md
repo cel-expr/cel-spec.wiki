@@ -6,3 +6,4 @@
     * [[proposal-210]]
     * [[proposal-185]]
     * [[proposal-175]]
+    * [[proposal-246]]
