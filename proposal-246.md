@@ -35,7 +35,7 @@ Introduce first-class support for optional values within CEL to address the foll
    <td style="background-color: #f3f3f3">Last-Modified
    </td>
    <td>
-   2022-09-16
+   2022-10-27
    </td>
   </tr>
 </table>
