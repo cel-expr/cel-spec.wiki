@@ -164,7 +164,7 @@ msg.?map_field[?key][?0].subfield
 </table>
 
 
-Since the optional selection behavior should propagate from parent to child select/index expressions, an AST rewrite will be performed to convert from the standard selector/indexer to the optional selector/indexer if the parent expression is of optional type. The runtimes, where needed, will support dynamic dispatch using the appropriate selector/indexer when the object being selected from is optional as well; however, no explicit operator overloads will be added for handling optional values in the standard select (a.b) and index operators (map[value], list[index]).
+Since the optional selection behavior should propagate from parent to child select / index expressions the checker will be updated to support the standard select (a.b) behavior over optional objects, and overloads for the index operators (map[value], list[index]) will be created to support indexing on such values.
 
 The following functions are needed to support interoperability with the proposed operators and syntax changes:
 
