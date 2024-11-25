@@ -3,9 +3,12 @@ This is a fix for [Issue 185](github.com/google/cel-spec/issues/185).
 The current `duration(string)` function accepts a floating point value with a `s`
 suffix indicating a duration in seconds which is at parity with what the protobuf
 utilities support for parsing `google.protobuf.Duration` values from strings;
-however, this format is incredibly difficult to use in practice. A more human-
-readable format like the one supported by golang `time..ParseDuration` would
-vastly improve the usability of `duration(string)`.
+however, this format is incredibly difficult to use in practice. 
+
+A more human-readable format like the one supported by golang `time.ParseDuration`
+would vastly improve the usability of `duration(string)`, so we propose to update
+the spec to include `ns, us, ms, s, m, h` durations with a mix of duration intervals
+in the same literal.
 
 The golang `time.ParseDuration` method supports an easy to read duration string
 as input:
